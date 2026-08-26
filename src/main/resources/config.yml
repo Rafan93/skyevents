@@ -1,0 +1,211 @@
+# =========================================================
+#  SkyEvents - configuracion
+#  Cada jugador participa desde su propia isla (se comprueba
+#  con BentoBox si esta instalado; si no, se usa la lista
+#  "fallback-worlds" de abajo).
+# =========================================================
+
+general:
+  # Mundos donde se permite puntuar si BentoBox NO esta instalado.
+  fallback-worlds: ["world", "world_nether", "world_the_end"]
+
+  auto-schedule:
+    enabled: true
+    min-interval-minutes: 45
+    max-interval-minutes: 90
+
+  event-duration-minutes: 3
+
+  # Avisos en el chat/actionbar antes de que termine el evento.
+  warning-times-seconds: [120, 60, 10]
+
+  # Tipos de evento que se pueden sortear automaticamente.
+  # Valores validos: FARMING, FISHING, MOB_KILLING
+  enabled-event-types: ["FARMING", "FISHING", "MOB_KILLING"]
+
+points:
+
+  farming:
+    # Si es true, un cultivo sin madurar no da puntos aunque se rompa.
+    require-fully-grown: true
+    # Si es true, solo puntua un cultivo que un jugador haya plantado el mismo
+    # (se marca al plantar la semilla/caña/bambu/etc. y se comprueba al romper
+    # o cosechar; la marca se hereda cuando el cultivo crece y añade bloques
+    # nuevos, como la caña/bambu creciendo hacia arriba o el melon/calabaza
+    # saliendo del tallo). Bloquea puntuar rompiendo generacion natural que
+    # nadie ha trabajado: bayas dulces silvestres, bambu salvaje, cacao salvaje
+    # en jungla... Las uvas de caverna (CAVE_VINES/CAVE_VINES_PLANT) nunca se
+    # pueden plantar en vanilla, asi que con esto activo jamas puntuaran.
+    require-player-planted: true
+    # Limite de puntos de Cultivos que un mismo jugador puede conseguir en UN
+    # evento. Sin esto, aunque el cultivo sea suyo, una granja ya crecida de
+    # antes (o una granja automatica muy grande) permitiria reventar el evento
+    # arrasandola entera en segundos en cuanto empieza. 0 = sin limite.
+    max-points-per-player-per-event: 60
+    # Puntuacion segun dificultad/coste de montar la granja: los cultivos
+    # basicos de tierra de labranza dan 1 punto; los que requieren biomas,
+    # bloques especiales o mas pasos (caña+melon/calabaza a 2 bloques,
+    # cuevas exuberantes, cacao en jungla) dan 2; las berrugas del nether
+    # dan mas al requerir viajar al nether y usar arena de almas.
+    materials:
+      WHEAT: 1
+      CARROTS: 1
+      POTATOES: 1
+      BEETROOTS: 1
+      SUGAR_CANE: 1
+      BAMBOO: 1
+      SWEET_BERRY_BUSH: 1
+      COCOA: 2
+      MELON: 2
+      PUMPKIN: 2
+      CAVE_VINES_PLANT: 2
+      CAVE_VINES: 2
+      NETHER_WART: 3
+
+  mob_killing:
+    # Puntos para cualquier mob no listado abajo.
+    default: 1
+    # Puntuacion segun ratio de spawneo y dificultad para matarlos: los mobs
+    # muy comunes y faciles (zombie, skeleton, spider...) dan 1 punto; los que
+    # son mas raros de encontrar o mas peligrosos suben progresivamente hasta
+    # los jefes, que dan mucho mas por lo dificil/raro que es matarlos.
+    entities:
+      # --- Comunes y faciles (spawn muy alto, poco riesgo) ---
+      ZOMBIE: 1
+      # SKELETON a 0.25: hay spawners de esqueleto en el server, asi que se
+      # baja para que farmearlos sin riesgo no sea pay-to-win.
+      SKELETON: 0.25
+      SPIDER: 1
+      SILVERFISH: 1
+      ENDERMITE: 1
+      ZOMBIFIED_PIGLIN: 1
+
+      # --- Algo mas raros o peligrosos ---
+      CAVE_SPIDER: 2
+      CREEPER: 2
+      DROWNED: 2
+      HUSK: 2
+      STRAY: 2
+      BOGGED: 2
+      PILLAGER: 2
+      PIGLIN: 2
+      SLIME: 2
+      # MAGMA_CUBE a 0.25: mismo motivo, hay spawners disponibles.
+      MAGMA_CUBE: 0.25
+      VEX: 2
+
+      # --- Poco frecuentes y/o notablemente mas dificiles ---
+      WITCH: 3
+      VINDICATOR: 3
+      PHANTOM: 3
+
+      # --- Raros y peligrosos (requieren equipo/estrategia) ---
+      # ENDERMAN a 0.25: mismo motivo, hay spawners disponibles.
+      ENDERMAN: 0.25
+      HOGLIN: 4
+      ZOGLIN: 4
+      GUARDIAN: 4
+
+      # --- Muy dificiles o solo en estructuras concretas ---
+      # BLAZE a 0.25: mismo motivo, hay spawners disponibles.
+      BLAZE: 0.25
+      GHAST: 5
+      PIGLIN_BRUTE: 5
+      BREEZE: 5
+      EVOKER: 6
+      RAVAGER: 6
+      SHULKER: 6
+      WITHER_SKELETON: 8
+
+      # --- Jefes / eventos raros: muchisimo mas dificiles y escasos ---
+      ELDER_GUARDIAN: 20
+      WARDEN: 30
+      WITHER: 50
+      ENDER_DRAGON: 100
+
+  fishing:
+    # Puntos para cualquier pez que no encaje en ninguna categoria de abajo.
+    default-points: 1
+    # Se evalua en orden: la primera categoria que encaje con el objeto pescado
+    # es la que se usa. Adaptalo aqui si vuestro servidor tiene un plugin de
+    # pesca propio con estrellas/rarezas en el nombre o el lore del item.
+    rarities:
+      - name: "Basura"
+        points: 0
+        materials: [BOWL, STRING, LEATHER, ROTTEN_FLESH, STICK, BONE, POTION, INK_SAC, TRIPWIRE_HOOK]
+      - name: "Tesoro"
+        points: 10
+        materials: [BOW, ENCHANTED_BOOK, FISHING_ROD, NAME_TAG, SADDLE, NAUTILUS_SHELL]
+      - name: "1 estrella"
+        points: 1
+        materials: [COD]
+      - name: "2 estrellas"
+        points: 2
+        materials: [SALMON]
+      - name: "3 estrellas"
+        points: 3
+        materials: [PUFFERFISH]
+      - name: "4 estrellas"
+        points: 4
+        materials: [TROPICAL_FISH]
+      # Ejemplos de reglas "adaptables" a un plugin de pesca custom:
+      # detectan la rareza por el nombre o el lore del item pescado en vez
+      # de por el material vanilla. Descomenta y ajusta el regex si vuestro
+      # servidor marca la rareza asi (ej: nombres con texto "5 estrellas" o "★★★★★").
+      # - name: "5 estrellas"
+      #   points: 5
+      #   display-name-regex: ".*(5\\s*estrellas|★{5}).*"
+      # - name: "Legendario"
+      #   points: 8
+      #   lore-regex: "(?i).*legendari[oa].*"
+
+  # =========================================================
+  # INTEGRACIONES PREPARADAS (no activas todavia)
+  # Para que los admins del server puedan enganchar esto con el plugin
+  # de spawners de Pecces y con el sistema de /aventura, dejamos aqui la
+  # estructura pensada. De momento no hace nada: hay que descomentarla,
+  # ajustar los valores, y añadir la logica correspondiente en
+  # EventConfig.java (getters) y MobKillListener.java (donde ya hay
+  # TODOs marcados explicando exactamente que codigo añadir).
+  # ---------------------------------------------------------
+  # integrations:
+  #   pecces:
+  #     enabled: false
+  #     # Multiplicador aplicado a los puntos de un mob si se detecta que
+  #     # viene de un spawner de Pecces (en vez de spawn natural). Pensado
+  #     # para poder compensar el +0.25 de arriba si aun asi se abusa de
+  #     # los spawners: bajad esto de 1.0 (ej. 0.5 = mitad de puntos).
+  #     spawner-kill-multiplier: 1.0
+  #   aventura:
+  #     enabled: false
+  #     # Mundo o permiso que identifica que el jugador esta dentro de una
+  #     # instancia de /aventura. Con esto activo se puede excluir esos
+  #     # kills del evento o darles su propio multiplicador.
+  #     world-name: "aventura"
+  #     points-multiplier: 1.0
+
+rewards:
+  # %player% se sustituye por el nombre del jugador. Los comandos se ejecutan
+  # como consola, asi que puedes usar los de vuestro plugin de economia/kits.
+  top1: ["eco give %player% 5000"]
+  top2: ["eco give %player% 3000"]
+  top3: ["eco give %player% 2000"]
+  top4: ["eco give %player% 1000"]
+  top5: ["eco give %player% 500"]
+
+messages:
+  prefix: "&8[&bSkyEvents&8]&r "
+  event-start: "&a¡Ha comenzado un evento de &e%type%&a! Consigue puntos desde tu isla durante &e%duration% minutos."
+  event-warning: "&e¡Quedan %time% para que acabe el evento de &6%type%&e!"
+  event-end-header: "&8&m--------&r &b¡Evento de %type% finalizado! &r&8&m--------"
+  event-end-rank: "&7#%rank% &f%player% &7- &e%points% puntos"
+  event-end-empty: "&7Nadie ha conseguido puntos en este evento."
+  event-already-active: "&cYa hay un evento de %type% en curso."
+  event-force-started: "&aEvento de %type% iniciado manualmente."
+  event-force-stopped: "&cEl evento ha sido detenido manualmente. Se reparten los premios segun la clasificacion actual."
+  no-active-event: "&cNo hay ningun evento activo ahora mismo."
+  points-gained: "&a+%points% &7pts &8(%detail%)"
+  reload-success: "&aConfiguracion recargada."
+  top-header: "&8&m--------&r &bClasificacion del evento de %type% &r&8&m--------"
+  unknown-type: "&cTipo de evento desconocido. Usa: farming, fishing, mob_killing."
+  no-permission: "&cNo tienes permiso para hacer esto."

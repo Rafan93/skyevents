@@ -1,0 +1,21 @@
+name: SkyEvents
+version: '${project.version}'
+main: com.rafan.skyevents.SkyEventsPlugin
+api-version: '1.21'
+author: rafan
+description: Eventos comunitarios de cultivos, caza y pesca para servidores Skyblock.
+softdepend: [BentoBox]
+
+commands:
+  skyevent:
+    aliases: [se, evento]
+    description: Gestiona los eventos comunitarios de SkyEvents.
+    usage: "/<command> [start <tipo>|stop|top|reload]"
+
+permissions:
+  skyevents.admin:
+    description: Permite iniciar, detener y recargar los eventos.
+    default: op
+  skyevents.use:
+    description: Permite consultar la clasificacion del evento activo.
+    default: true
